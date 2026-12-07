@@ -124,7 +124,7 @@
 (async () => {
   // Files (must be in same folder as this HTML unless you change these paths)
   const GEOJSON_URL = "./RI_municipalities.geojson";
-  const CSV_URL = "./suicide_city_summary.csv";
+  const CSV_URL = "./suicide_city_summary_2015_2024.csv";
 
   // Join fields (change ONLY if your file field names differ)
   const GEO_JOIN = "MUNI";  // GeoJSON: feature.properties.MUNI
@@ -228,7 +228,7 @@
 
   // Select metric column for a period
   function pickMetricCol(headers, prefix, periodKey) {
-    const want = `_${periodKey}`; // e.g. "_2014_2018"
+    const want = `_${periodKey}`; // e.g. "_2015_2019"
     const upPrefix = prefix.toUpperCase();
 
     let cands = headers.filter(h =>
@@ -326,7 +326,7 @@
   // Periods from headers
   const periods = extractPeriods(headers);
   if (!periods.length) {
-    throw new Error("No periods found. Expected columns like INJ_CITY_2014_2018 etc.");
+    throw new Error("No periods found. Expected columns like INJ_CITY_2015_2019 etc.");
   }
 
   // Combined key = first start + last end
